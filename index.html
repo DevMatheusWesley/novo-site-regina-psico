@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regina Pedroso - Psicóloga Clínica</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <link rel="stylesheet" href="./style/css.css">
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    
+</head>
+<!-- Cookie Consent Banner -->
+<div id="cookie-banner" class="cookie-consent p-4 md:p-6 fixed bottom-0 left-0 w-full bg-white shadow-lg z-50">
+    <div class="max-w-6xl mx-auto">
+        <div class="flex flex-col md:flex-row justify-between items-center">
+            <div class="mb-4 md:mb-0 md:w-2/3">
+                <h4 class="font-bold text-lg mb-2">Política de Privacidade – Regina Célia</h4>
+                <p class="text-sm md:text-base">
+                    Usamos seus dados apenas para agendamento e atendimento psicológico, de forma segura e sigilosa, conforme a LGPD e o Código de Ética do Psicólogo.
+                </p>
+                <p class="text-sm mt-2">
+                    Ao continuar navegando, você concorda com nossa 
+                    <a href="#" class="text-amber-700 underline">Política de Privacidade</a>
+                </p>
+            </div>
+            <div class="flex space-x-4">
+                <!-- Note o type="button" -->
+                <button id="accept-btn" type="button" class="px-6 py-2 bg-amber-600 text-white rounded-md hover:bg-amber-700 transition">
+                    Aceito
+                </button>
+                <button id="customize-btn" type="button" class="px-6 py-2 bg-gray-200 rounded-md hover:bg-gray-300 transition">Customizar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const cookieBanner = document.getElementById('cookie-banner');
+    const acceptBtn = document.getElementById('accept-btn');
+
+    // Se já aceitou antes, remove imediatamente
+    if (cookieBanner && localStorage.getItem('cookieAccepted') === 'true') {
+        cookieBanner.remove();
+        return;
+    }
+
+    if (!cookieBanner || !acceptBtn) {
+        // elementos não encontrados — nada a fazer
+        console.warn('Cookie banner ou botão "Aceito" não encontrados.');
+        return;
+    }
+
+    // Evita comportamentos padrão e remove com suavidade
+    acceptBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+
+        // animação simples (usa classes tailwind já carregadas)
+        cookieBanner.classList.add('transition', 'duration-300', 'opacity-0');
+        cookieBanner.style.pointerEvents = 'none';
+
+        // remove do DOM após a animação (300ms)
+        setTimeout(() => {
+            cookieBanner.remove();
+        }, 300);
+
+        // salva para não mostrar de novo
+        localStorage.setItem('cookieAccepted', 'true');
+    });
+});
+</script>
+
+
+
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-white bg-opacity-90 shadow-sm z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0">
+                    <a href="#">
+                        <span class="text-2xl font-serif font-bold text-amber-700">Regina Célia</span>
+                    </a>
+                </div>
+                <div class="hidden md:block">
+                    <div class="flex space-x-8">
+                        <a href="#sobre" class="text-gray-700 hover:text-amber-600 px-3 py-2 font-medium">Sobre Mim</a>
+                        <a href="#servicos" class="text-gray-700 hover:text-amber-600 px-3 py-2 font-medium">Serviços</a>
+                        <a href="#abordagem" class="text-gray-700 hover:text-amber-600 px-3 py-2 font-medium">Abordagem</a>
+                        <a href="#duvidas" class="text-gray-700 hover:text-amber-600 px-3 py-2 font-medium">Dúvidas</a>
+                        <a href="#contato" class="text-gray-700 hover:text-amber-600 px-3 py-2 font-medium">Contato</a>
+                    </div>
+                </div>
+                <div>
+                    <a href="https://api.whatsapp.com/send/?phone=SEUNUMERO&text=Ol%C3%A1!%20Acessei%20o%20site%20da%20Dra.%20Regina%20C%C3%A9lia%20e%20gostaria%20de%20saber%20mais%20sobre%20os%20atendimentos.%20Como%20funciona%20a%20terapia%20e%20como%20posso%20agendar%20uma%20consulta?&type=phone_number&app_absent=0" class="bg-amber-600 hover:bg-amber-700 text-white px-4 py-2 rounded-md flex items-center">
+                        <i data-feather="message-square" class="mr-2"></i> Agendar
+                    </a>
+                </div>
+                <div class="md:hidden">
+                    <button type="button" class="text-gray-500 hover:text-gray-700 focus:outline-none">
+                        <i data-feather="menu"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- Hero Section -->
+    <section class="hero-section flex items-center justify-center text-center text-white pt-20">
+        <div class="px-4 sm:px-6 lg:px-8 max-w-4xl">
+            <h1 class="text-4xl md:text-6xl font-serif font-bold mb-6">Psicoterapia para Ansiedade, Depressão e Relacionamentos</h1>
+            <div class="quote-divider"></div>
+            <p class="text-xl mb-10">Atendimento psicológico especializado para te ajudar a superar desafios emocionais e viver com mais equilíbrio e bem-estar.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+                <div class="bg-white bg-opacity-90 p-6 rounded-lg text-gray-800">
+                    <i data-feather="shield" class="w-10 h-10 mb-4 text-amber-600 mx-auto"></i>
+                    <h3 class="font-bold text-lg mb-2">Sofrendo com Ansiedade?</h3>
+                    <p class="text-sm">Aprenda técnicas para controlar crises e preocupações excessivas</p>
+                </div>
+                
+                <div class="bg-white bg-opacity-90 p-6 rounded-lg text-gray-800">
+                    <i data-feather="heart" class="w-10 h-10 mb-4 text-amber-600 mx-auto"></i>
+                    <h3 class="font-bold text-lg mb-2">Problemas no Relacionamento?</h3>
+                    <p class="text-sm">Melhore sua comunicação e conexão com parceiro(a)</p>
+                </div>
+                
+                <div class="bg-white bg-opacity-90 p-6 rounded-lg text-gray-800">
+                    <i data-feather="sun" class="w-10 h-10 mb-4 text-amber-600 mx-auto"></i>
+                    <h3 class="font-bold text-lg mb-2">Sentindo-se Sem Energia?</h3>
+                    <p class="text-sm">Supere a desmotivação e encontre propósito</p>
+                </div>
+            </div>
+            
+            <a href="https://api.whatsapp.com/send/?phone=SEUNUMERO&text=Ol%C3%A1!%20Acessei%20o%20site%20da%20Dra.%20Regina%20C%C3%A9lia%20e%20gostaria%20de%20saber%20mais%20sobre%20os%20atendimentos.%20Como%20funciona%20a%20terapia%20e%20como%20posso%20agendar%20uma%20consulta?&type=phone_number&app_absent=0" class="bg-amber-600 hover:bg-amber-700 text-white px-8 py-4 rounded-md inline-flex items-center text-lg mt-12 font-bold">
+                <i data-feather="calendar" class="mr-2"></i> AGENDE SUA AVALIAÇÃO GRATUITA
+            </a>
+        </div>
+    </section>
+    <!-- About Section -->
+    <section id="sobre" class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0 md:pr-10">
+                    <img src="https://static.photos/people/640x360/1" alt="Regina Célia" class="rounded-lg shadow-xl">
+                    <div class="mt-6 bg-amber-50 p-6 rounded-lg">
+                        <h4 class="font-bold text-lg mb-3">CREDENCIAIS</h4>
+                        <ul class="space-y-2">
+                            <li class="flex items-start">
+                                <i data-feather="check" class="text-amber-600 mr-2 mt-1 w-4 h-4"></i>
+                                <span>Psicóloga CRP 00/00000</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i data-feather="check" class="text-amber-600 mr-2 mt-1 w-4 h-4"></i>
+                                <span>Especialista em Terapia Cognitivo-Comportamental</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i data-feather="check" class="text-amber-600 mr-2 mt-1 w-4 h-4"></i>
+                                <span>Formação em Terapia de Casal e Família</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i data-feather="check" class="text-amber-600 mr-2 mt-1 w-4 h-4"></i>
+                                <span>15+ anos de experiência clínica</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="md:w-1/2">
+                    <h2 class="text-3xl font-serif font-bold mb-6 text-gray-800">Sou Regina Célia, psicóloga clínica</h2>
+                    <p class="text-gray-600 mb-6">Ajudo pessoas a superarem a ansiedade, depressão e conflitos nos relacionamentos através de uma abordagem humanizada e baseada em evidências científicas.</p>
+                    <p class="text-gray-600 mb-6">Meu trabalho é guiado pela convicção de que todas as pessoas têm capacidade de mudança e crescimento. Na terapia, criamos juntos estratégias práticas para você lidar melhor com seus desafios emocionais e construir relacionamentos mais saudáveis.</p>
+                    <div class="bg-gray-50 p-6 rounded-lg mb-6">
+                        <p class="italic mb-4">"Acredito que a terapia deve ser um processo transformador, onde você se sente acolhido e seguro para explorar suas emoções e desenvolver ferramentas para uma vida mais plena."</p>
+                        <p class="font-bold">- Regina Célia</p>
+                    </div>
+                    <a href="https://api.whatsapp.com/send?phone=5511983957827" target="_blank" class="inline-flex items-center text-amber-600 font-bold">
+                        <i data-feather="message-square" class="mr-2"></i> Vamos conversar sobre sua situação
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="servicos" class="py-20 bg-gray-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-serif font-bold mb-16 text-center text-gray-800">Serviços</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-8">
+                <!-- Service 1 -->
+                <div class="service-card bg-white p-8 rounded-lg shadow-md transition duration-300">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-amber-100 p-3 rounded-full mr-4">
+                            <i data-feather="heart" class="text-amber-600 w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800">Psicoterapia Individual</h3>
+                    </div>
+                    <p class="text-gray-600">Processo terapêutico personalizado para adultos que desejam trabalhar questões emocionais, comportamentais e relacionais. Espaço seguro para autoconhecimento e desenvolvimento pessoal.</p>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="service-card bg-white p-8 rounded-lg shadow-md transition duration-300">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-amber-100 p-3 rounded-full mr-4">
+                            <i data-feather="users" class="text-amber-600 w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800">Terapia de Casal</h3>
+                    </div>
+                    <p class="text-gray-600">Atendimento especializado para casais que desejam melhorar a comunicação, resolver 
+                        conflitos e fortalecer a relação. Abordagem focada na compreensão mútua e reconstrução de vínculos.</p>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="service-card bg-white p-8 rounded-lg shadow-md transition duration-300">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-amber-100 p-3 rounded-full mr-4">
+                            <i data-feather="activity" class="text-amber-600 w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800">Tratamento para Ansiedade</h3>
+                    </div>
+                    <p class="text-gray-600">Abordagem especializada para lidar com transtornos de ansiedade, fobias e pânico. Técnicas 
+                        comprovadas para redução de sintomas e desenvolvimento de recursos internos.</p>
+                </div>
+                
+                <!-- Service 4 -->
+                <div class="service-card bg-white p-8 rounded-lg shadow-md transition duration-300">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-amber-100 p-3 rounded-full mr-4">
+                            <i data-feather="sun" class="text-amber-600 w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-800">Mindfulness e Bem-estar</h3>
+                    </div>
+                    <p class="text-gray-600">Programa de redução de estresse baseado em mindfulness e técnicas de relaxamento. 
+                        Desenvolvido para promover equilíbrio emocional e qualidade de vida.</p>
+                </div>
+            </div>
+            
+            <!-- Online Therapy -->
+            <div class="mt-16 bg-white p-8 rounded-lg shadow-md">
+                <div class="flex flex-col md:flex-row items-center">
+                    <div class="md:w-1/2 mb-8 md:mb-0">
+                        <img src="https://static.photos/technology/640x360/1" alt="Atendimento Online" class="rounded-lg">
+                    </div>
+                    <div class="md:w-1/2 md:pl-10">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">Atendimento On-line</h3>
+                        <p class="text-gray-600 mb-4">Sessões terapêuticas realizadas por videochamada, com a mesma qualidade e sigilo dos atendimentos presenciais. Flexibilidade de horário e comodidade para quem precisa de terapia no conforto de casa.</p>
+                        <p class="text-gray-600">As sessões têm duração de 50 minutos e são realizadas através de plataformas seguras como Google Meet ou WhatsApp, garantindo privacidade e qualidade no atendimento.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instagram Section -->
+    <section class="py-16 bg-amber-600 text-white text-center">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-2xl font-bold mb-6">Me acompanhe no Instagram</h2>
+            <a href="https://www.instagram.com/" class="text-xl underline flex items-center justify-center">
+                <i data-feather="instagram" class="mr-2"></i> @psico.reginacelia
+            </a>
+        </div>
+    </section>
+
+    <!-- Approach Section -->
+    <section id="abordagem" class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-serif font-bold mb-16 text-center text-gray-800">Abordagem</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+                <!-- Approach 1 -->
+                <div class="bg-gray-50 p-6 rounded-lg">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Terapia Cognitivo-Comportamental</h3>
+                    <p class="text-gray-600">Abordagem focada na relação entre pensamentos, emoções e comportamentos. Trabalhamos na identificação e modificação de padrões cognitivos disfuncionais, desenvolvendo estratégias eficazes para lidar com desafios emocionais.</p>
+                </div>
+                
+                <!-- Approach 2 -->
+                <div class="bg-gray-50 p-6 rounded-lg">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Abordagem Humanista</h3>
+                    <p class="text-gray-600">Visão centrada no potencial humano de crescimento e autorealização. Ambiente terapêutico acolhedor que favorece a autodescoberta e o desenvolvimento pessoal, valorizando a experiência subjetiva do indivíduo.</p>
+                </div>
+                
+                <!-- Approach 3 -->
+                <div class="bg-gray-50 p-6 rounded-lg">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">Mindfulness</h3>
+                    <p class="text-gray-600">Técnicas de atenção plena para gerenciamento de estresse e regulação emocional. Práticas que ajudam a desenvolver maior consciência do momento presente, reduzindo reatividade e promovendo bem-estar.</p>
+                </div>
+            </div>
+            
+            <h3 class="text-2xl font-bold text-gray-800 mb-8 text-center">Como funciona o processo terapêutico:</h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Phase 1 -->
+                <div class="text-center">
+                    <div class="bg-amber-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-feather="search" class="text-amber-600 w-8 h-8"></i>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2">Avaliação Inicial</h4>
+                    <p class="text-gray-600">Nas primeiras sessões identificamos suas principais demandas e objetivos. Através de uma escuta atenta e questionários específicos, elaboramos um plano de tratamento personalizado.</p>
+                </div>
+                
+                <!-- Phase 2 -->
+                <div class="text-center">
+                    <div class="bg-amber-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-feather="activity" class="text-amber-600 w-8 h-8"></i>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2">Intervenção</h4>
+                    <p class="text-gray-600">Fase principal do processo, onde trabalhamos ativamente os temas identificados. Utilizamos técnicas específicas e exercícios práticos para promover mudanças efetivas na sua vida.</p>
+                </div>
+                
+                <!-- Phase 3 -->
+                <div class="text-center">
+                    <div class="bg-amber-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-feather="check-circle" class="text-amber-600 w-8 h-8"></i>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2">Manutenção e Alta</h4>
+                    <p class="text-gray-600">À medida que os objetivos são alcançados, espaçamos as sessões para consolidar as conquistas. O objetivo final é que você desenvolva autonomia para lidar com os desafios da vida.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="duvidas" class="py-20 bg-gray-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-serif font-bold mb-16 text-center text-gray-800">FAQ - Dúvidas Frequentes</h2>
+            
+            <div class="space-y-6">
+                <!-- FAQ 1 -->
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <h3 class="font-bold text-lg mb-2">Como funciona a psicoterapia on-line?</h3>
+                    <p class="text-gray-600">A psicoterapia on-line segue os mesmos princípios éticos e de qualidade do atendimento presencial. Utilizamos plataformas seguras para garantir sua privacidade. Recomendamos que você esteja em um ambiente tranquilo e confortável durante as sessões.</p>
+                </div>
+                
+                <!-- FAQ 2 -->
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <h3 class="font-bold text-lg mb-2">Qual a frequência recomendada das sessões?</h3>
+                    <p class="text-gray-600">O ideal é realizar sessões semanais, especialmente no início do processo. À medida que os objetivos são alcançados, podemos espaçar as sessões para quinzenais ou mensais, conforme sua necessidade.</p>
+                </div>
+                
+                <!-- FAQ 3 -->
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <h3 class="font-bold text-lg mb-2">Quanto tempo dura um tratamento psicológico?</h3>
+                    <p class="text-gray-600">A duração varia conforme cada caso e objetivos estabelecidos. Algumas pessoas alcançam bons resultados em poucos meses, enquanto outras preferem continuar por mais tempo. Avaliaremos periodicamente seu progresso para decidirmos juntos o melhor momento para a alta terapêutica.</p>
+                </div>
+                
+                <!-- FAQ 4 -->
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <h3 class="font-bold text-lg mb-2">Como sei se preciso de terapia?</h3>
+                    <p class="text-gray-600">A terapia pode beneficiar qualquer pessoa que deseje se entender melhor, lidar com desafios emocionais ou simplesmente investir em seu crescimento pessoal. Se você sente que algo está afetando sua qualidade de vida ou relacionamentos, pode ser um bom momento para buscar ajuda profissional.</p>
+                </div>
+                
+                <!-- FAQ 5 -->
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <h3 class="font-bold text-lg mb-2">Qual o valor das sessões?</h3>
+                    <p class="text-gray-600">O investimento varia conforme o tipo de atendimento (individual, casal, etc.) e pacote escolhido. Entre em contato para conhecer os valores e formas de pagamento disponíveis.</p>
+                </div>
+                
+                <!-- FAQ 6 -->
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <h3 class="font-bold text-lg mb-2">Você atende por convênio?</h3>
+                    <p class="text-gray-600">Atendo particular e emito recibos para possível reembolso pelo seu plano de saúde, caso seu convênio ofereça essa cobertura. Verifique as condições diretamente com sua operadora.</p>
+                </div>
+                
+                <!-- FAQ 7 -->
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <h3 class="font-bold text-lg mb-2">Como agendar uma sessão?</h3>
+                    <p class="text-gray-600">Você pode entrar em contato pelo WhatsApp ou preencher o formulário de contato no site. Iremos alinhar horários disponíveis e tirar todas suas dúvidas antes de iniciarmos o processo terapêutico.</p>
+                </div>
+                
+                <!-- FAQ 8 -->
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <h3 class="font-bold text-lg mb-2">Quais são as formas de pagamento?</h3>
+                    <p class="text-gray-600">Aceitamos PIX, transferência bancária e cartão de crédito (com parcela única). O pagamento é realizado antes de cada sessão ou em pacotes mensais, conforme combinado.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contato" class="py-20 bg-amber-50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row">
+                <div class="md:w-1/2 mb-10 md:mb-0 md:pr-10">
+                    <img src="https://static.photos/wellness/640x360/2" alt="Agende sua sessão" class="rounded-lg">
+                </div>
+                <div class="md:w-1/2">
+                    <h2 class="text-3xl font-serif font-bold mb-6 text-gray-800">Agende sua sessão</h2>
+                    <p class="font-bold mb-6">Este formulário é enviado direto para o WhatsApp! Após clicar em <strong>enviar</strong>, aguarde o redirecionamento. Retornarei o mais breve possível.</p>
+                    
+                    <form class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-gray-700 mb-1">Digite seu nome completo</label>
+                                <input type="text" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-amber-500">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 mb-1">Celular Whatsapp</label>
+                                <input type="tel" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-amber-500">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-700 mb-1">E-mail</label>
+                            <input type="email" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-700 mb-1">Serviços</label>
+                            <select class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                <option>Selecione um serviço</option>
+                                <option>Psicoterapia Individual</option>
+                                <option>Terapia de Casal</option>
+                                <option>Tratamento para Ansiedade</option>
+                                <option>Mindfulness e Bem-estar</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-700 mb-1">Mensagem</label>
+                            <textarea rows="4" class="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-amber-500"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="bg-amber-600 hover:bg-amber-700 text-white px-6 py-3 rounded-md w-full">Enviar</button>
+                    </form>
+                    
+                    <div class="mt-8 space-y-2">
+                        <div class="flex items-center">
+                            <i data-feather="phone" class="mr-2 text-amber-600"></i>
+                            <a href="https://wa.me/SEUNUMERO" class="hover:text-amber-600">(XX) XXXX-XXXX</a>
+                        </div>
+                        <div class="flex items-center">
+                            <i data-feather="instagram" class="mr-2 text-amber-600"></i>
+                            <a href="https://www.instagram.com/" class="hover:text-amber-600">@psico.reginacelia</a>
+                        </div>
+                        <div class="flex items-center">
+                            <i data-feather="mail" class="mr-2 text-amber-600"></i>
+                            <a href="mailto:contato@reginaceliapsicologa.com" class="hover:text-amber-600">contato@reginaceliapsicologa.com</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-16 grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                    <h4 class="font-bold mb-4">Consultório Presencial</h4>
+                    <p class="text-gray-600">Rua Exemplo, 123 - Sala 456<br>Bairro Centro - Cidade/Estado</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Horário de Atendimento</h4>
+                    <p class="text-gray-600">Segunda a Sexta: 8h às 19h<br>Sábado: 9h às 12h</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <span class="text-2xl font-serif font-bold text-amber-400">Regina Célia</span>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="hover:text-amber-400">Politica de Privacidade</a>
+                    <a href="#" class="hover:text-amber-400">Termos de Uso</a>
+                </div>
+            </div>
+            <div class="mt-6 text-center md:text-left">
+                <p>Psicóloga Regina Célia © 2024 - Todos os direitos reservados | CRP XX/XXXXX</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <div class="fixed bottom-6 right-6 z-50">
+        <a href="https://api.whatsapp.com/send/?phone=SEUNUMERO&text=Ol%C3%A1!%20Acessei%20o%20site%20da%20Dra.%20Regina%20C%C3%A9lia%20e%20gostaria%20de%20saber%20mais%20sobre%20os%20atendimentos.%20Como%20funciona%20a%20terapia%20e%20como%20posso%20agendar%20uma%20consulta?&type=phone_number&app_absent=0" class="bg-green-500 hover:bg-green-600 text-white p-3 rounded-full shadow-lg flex items-center justify-center">
+            <i data-feather="message-square" class="w-6 h-6"></i>
+        </a>
+    </div>
+
+    <!-- Ligação do arquivo JavaScript -->
+    <script src="./script/script.js"></script>
+</body>
+</html>
